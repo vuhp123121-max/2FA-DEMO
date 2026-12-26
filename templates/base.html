@@ -6,27 +6,51 @@
   <title>{% block title %}2FA Demo{% endblock %} | 2FA Demo</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
 </head>
-<body>
-<main class="shell">
-  <header class="topbar">
-    <a class="brand" href="{{ url_for('login') }}"><span class="brand-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span> 2FA Demo</a>
-    <span class="top-label">B&#7843;o m&#7853;t t&#224;i kho&#7843;n</span>
+<body class="editorial-ui ed-app">
+  <a class="ed-skip-link" href="#auth-content">Chuyển đến nội dung tài khoản</a>
+  <header class="ed-site-header">
+    <nav class="ed-container ed-site-nav" aria-label="Điều hướng chính">
+      <a class="ed-wordmark" href="{{ url_for('login') }}">2FA Demo<span class="ed-wordmark-period" aria-hidden="true">.</span></a>
+      <span class="ed-label ed-nav-label">Bảo mật tài khoản</span>
+    </nav>
   </header>
-  <div class="layout">
-    <section class="intro">
-      <span class="eyebrow">X&#225;c th&#7921;c hai l&#7899;p</span>
-      <h1>B&#7843;o v&#7879; t&#224;i kho&#7843;n th&#234;m m&#7897;t b&#432;&#7899;c.</h1>
-      <p>M&#7853;t kh&#7849;u l&#224; th&#244;ng tin &#273;&#259;ng nh&#7853;p. M&#227; TOTP x&#225;c minh c&#225;c tr&#236;nh duy&#7879;t m&#7899;i; tr&#236;nh duy&#7879;t &#273;&#227; tin c&#7853;y s&#7869; &#273;&#432;&#7907;c ghi nh&#7899; trong 30 ng&#224;y.</p>
-      <div class="process">
-        <div class="process-item {% if current_step == 'register' %}active{% elif current_step in ['setup','verify','dashboard'] %}done{% endif %}"><span class="process-number">{% if current_step in ['setup','verify','dashboard'] %}&#10003;{% else %}01{% endif %}</span><span class="process-copy"><strong>T&#7841;o t&#224;i kho&#7843;n</strong><span>Email v&#224; m&#7853;t kh&#7849;u</span></span></div>
-        <div class="process-item {% if current_step == 'setup' %}active{% elif current_step in ['verify','dashboard'] and two_factor_enabled|default(false) %}done{% endif %}"><span class="process-number">{% if current_step in ['verify','dashboard'] and two_factor_enabled|default(false) %}&#10003;{% else %}02{% endif %}</span><span class="process-copy"><strong>B&#7853;t 2FA</strong><span>Qu&#233;t QR b&#7857;ng &#7913;ng d&#7909;ng x&#225;c th&#7921;c</span></span></div>
-        <div class="process-item {% if current_step in ['verify','dashboard'] %}active{% endif %}"><span class="process-number">03</span><span class="process-copy"><strong>&#272;&#259;ng nh&#7853;p</strong><span>X&#225;c minh TOTP khi d&#249;ng tr&#236;nh duy&#7879;t m&#7899;i</span></span></div>
-      </div>
-      <div class="demo-note">B&#7843;n demo minh h&#7885;a lu&#7891;ng TOTP. M&#227; x&#225;c th&#7921;c thay &#273;&#7893;i m&#7895;i 30 gi&#226;y trong &#7913;ng d&#7909;ng tr&#234;n &#273;i&#7879;n tho&#7841;i.</div>
+
+  <main class="ed-container ed-shell" aria-label="Bảo mật tài khoản">
+    <section class="panel ed-shell-content" id="auth-content" tabindex="-1" aria-label="Nội dung tài khoản">
+      {% block content %}{% endblock %}
     </section>
-    <section class="panel">{% block content %}{% endblock %}</section>
-  </div>
-  <div class="footer">2FA DEMO &middot; Time-based One-Time Password</div>
-</main>
+
+    <section class="ed-shell-context" aria-labelledby="intro-title">
+      {% block context_identity %}
+      <span class="ed-eyebrow ed-secondary">Xác thực hai lớp</span>
+      <h2 id="intro-title">Bảo vệ tài khoản thêm <em class="ed-accent">một bước.</em></h2>
+      <p class="ed-shell-description">Mật khẩu là thông tin đăng nhập. Mã TOTP xác minh các trình duyệt mới; trình duyệt đã tin cậy sẽ được ghi nhớ trong 30 ngày.</p>
+      {% endblock %}
+
+      <ol class="ed-progress ed-shell-progress" aria-label="Các bước xác thực tài khoản">
+        <li class="ed-progress-step {% if current_step == 'register' %}active{% elif current_step in ['setup','verify','dashboard'] %}done{% endif %}"{% if current_step == 'register' %} aria-current="step"{% endif %}>
+          <span class="ed-progress-number ed-label">{% if current_step in ['setup','verify','dashboard'] %}<span aria-hidden="true">&#10003;</span><span class="ed-sr-only">Đã hoàn tất: </span>{% else %}01{% endif %}</span>
+          <strong>Tạo tài khoản</strong>
+          <span class="ed-progress-description">Email và mật khẩu</span>
+        </li>
+        <li class="ed-progress-step {% if current_step == 'setup' %}active{% elif current_step in ['verify','dashboard'] and two_factor_enabled|default(false) %}done{% endif %}"{% if current_step == 'setup' %} aria-current="step"{% endif %}>
+          <span class="ed-progress-number ed-label">{% if current_step in ['verify','dashboard'] and two_factor_enabled|default(false) %}<span aria-hidden="true">&#10003;</span><span class="ed-sr-only">Đã hoàn tất: </span>{% else %}02{% endif %}</span>
+          <strong>Bật 2FA</strong>
+          <span class="ed-progress-description">Quét QR bằng ứng dụng xác thực</span>
+        </li>
+        <li class="ed-progress-step {% if current_step in ['verify','dashboard'] %}active{% endif %}"{% if current_step in ['verify','dashboard'] %} aria-current="step"{% endif %}>
+          <span class="ed-progress-number ed-label">03</span>
+          <strong>Đăng nhập</strong>
+          <span class="ed-progress-description">Xác minh TOTP khi dùng trình duyệt mới</span>
+        </li>
+      </ol>
+      <p class="ed-shell-note">Bản demo minh họa luồng TOTP. Mã xác thực thay đổi mỗi 30 giây trong ứng dụng trên điện thoại.</p>
+    </section>
+  </main>
+
+  <footer class="ed-container ed-site-footer">
+    <p>2FA DEMO &middot; Time-based One-Time Password</p>
+  </footer>
+  {% block presentation_scripts %}{% endblock %}
 </body>
 </html>

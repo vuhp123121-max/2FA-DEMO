@@ -1,5 +1,917 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-:root{--ink:#17233b;--muted:#66748d;--line:#e5eaf2;--blue:#315be8;--blue-dark:#2449c5;--mint:#13a888;--pale:#f4f7fc;--white:#fff;--red:#b6384d;--shadow:0 24px 70px rgba(25,43,83,.12)}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;background:radial-gradient(ellipse at 78% 8%,#e4edff 0,transparent 34%),radial-gradient(ellipse at 4% 90%,#e0f5ef 0,transparent 28%),#f5f7fb}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}button,input{font:inherit}.shell{width:min(1100px,calc(100% - 40px));margin:auto;padding:28px 0 44px}.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;margin-bottom:36px}.brand{display:flex;align-items:center;gap:11px;font:800 17px Manrope,sans-serif;letter-spacing:-.4px;color:var(--ink)}.brand-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:13px;color:#fff;background:linear-gradient(140deg,#4975ff,#244bd1);box-shadow:0 8px 18px #315be844}.brand-icon svg{width:20px}.top-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#72809a}.layout{display:grid;grid-template-columns:1fr 1.04fr;gap:26px;align-items:stretch}.intro{padding:38px 26px 30px 12px;display:flex;flex-direction:column}.eyebrow{display:inline-flex;align-items:center;gap:8px;color:#365de0;font-size:12px;text-transform:uppercase;letter-spacing:.12em;font-weight:800}.eyebrow:before{content:'';width:7px;height:7px;background:var(--mint);border-radius:50%;box-shadow:0 0 0 4px #13a88820}.intro h1{font:800 clamp(34px,4.2vw,51px)/1.1 Manrope,sans-serif;letter-spacing:-2px;margin:20px 0 15px;max-width:500px}.intro>p{font-size:16px;line-height:1.7;color:var(--muted);max-width:470px;margin:0}.process{display:grid;gap:12px;margin-top:34px}.process-item{display:flex;align-items:center;gap:13px;padding:12px 14px;border:1px solid #e5eaf2a8;border-radius:14px;background:#ffffffa6}.process-number{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:#edf1fa;color:#71809b;font-size:12px;font-weight:800;flex:none}.process-item.active{background:#fff;border-color:#bdcbff;box-shadow:0 8px 20px #315be810}.process-item.active .process-number{background:var(--blue);color:#fff}.process-item.done .process-number{background:#e1f6f1;color:#0a9074}.process-copy strong{display:block;font-size:13px}.process-copy span{display:block;font-size:11px;color:var(--muted);margin-top:2px}.demo-note{margin-top:auto;padding-top:26px;color:#8290a6;font-size:12px;line-height:1.6}.panel{background:#fff;border:1px solid #e8edf5;border-radius:24px;box-shadow:var(--shadow);padding:34px;min-height:470px}.panel-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start;margin-bottom:25px}.panel h2{font:800 25px Manrope,sans-serif;letter-spacing:-.7px;margin:0}.panel-subtitle{font-size:13px;line-height:1.55;color:var(--muted);margin:7px 0 0}.step-pill{white-space:nowrap;padding:7px 10px;border-radius:999px;color:#315be8;background:#eff3ff;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.alert{padding:12px 14px;border-radius:12px;margin:0 0 17px;font-size:13px;line-height:1.5}.alert-error{color:#a92c43;background:#fff0f2;border:1px solid #f7d5dc}.alert-success{color:#187c66;background:#eaf8f4;border:1px solid #c8eee4}.field{margin-bottom:17px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px;color:#3c4960}.field input{height:47px;width:100%;border:1px solid #dce3ee;background:#fbfcfe;border-radius:11px;padding:0 13px;color:var(--ink);outline:none;transition:.18s}.field input:focus{border-color:#7290fa;background:#fff;box-shadow:0 0 0 4px #315be814}.field input.token{height:60px;text-align:center;font:800 25px Manrope,sans-serif;letter-spacing:.45em;padding-left:.45em}.btn{height:48px;width:100%;border:0;border-radius:11px;background:linear-gradient(110deg,#3c68f2,#2b50d3);color:white;font-weight:800;cursor:pointer;box-shadow:0 8px 15px #315be82a;transition:.15s}.btn:hover{transform:translateY(-1px);background:linear-gradient(110deg,#315be8,#2449c5)}.btn.secondary{color:#315be8;background:#edf2ff;box-shadow:none}.btn.secondary:hover{background:#e2eaff}.form-foot{text-align:center;color:var(--muted);font-size:13px;margin-top:20px}.divider{height:1px;background:var(--line);margin:20px 0}.security-card{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:15px;background:#fbfcff}.security-icon{width:42px;height:42px;border-radius:13px;background:#e9f0ff;color:var(--blue);display:grid;place-items:center;flex:none}.security-icon svg{width:21px}.security-card strong{display:block;font-size:13px}.security-card span{display:block;color:var(--muted);font-size:12px;margin-top:3px}.status{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:7px 10px;font-size:11px;font-weight:800}.status:before{content:'';width:7px;height:7px;border-radius:50%;background:currentColor}.status.on{color:#10816a;background:#e8f8f3}.status.off{color:#a76b14;background:#fff5df}.qr-wrap{display:grid;place-items:center;padding:15px;border:1px dashed #cbd6ed;border-radius:17px;background:#fafbff;margin:18px auto;width:max-content}.qr-wrap img{display:block;width:192px;height:192px;image-rendering:pixelated}.setup-grid{display:grid;grid-template-columns:1fr 220px;gap:18px;align-items:center}.setup-steps{display:grid;gap:13px}.setup-step{display:flex;gap:10px;font-size:12px;line-height:1.5;color:var(--muted)}.setup-step b{display:grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#edf2ff;color:var(--blue);font-size:11px}.security-banner{text-align:center;padding:25px 16px;border:1px solid #cceee3;border-radius:17px;background:linear-gradient(135deg,#effbf7,#f5f8ff);margin-bottom:19px}.security-banner .big-check{margin:0 auto 10px;width:55px;height:55px;display:grid;place-items:center;border-radius:18px;background:#d9f5ec;color:#12866c;font-size:27px;font-weight:800}.security-banner strong{display:block;font:800 19px Manrope,sans-serif}.security-banner p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px auto 0;max-width:330px}.account-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-size:12px}.account-row span{color:var(--muted)}.account-row strong{font-size:12px}.tips{border-radius:13px;background:#f5f7fc;padding:13px 14px;color:var(--muted);font-size:11px;line-height:1.65;margin:16px 0}.footer{text-align:center;color:#9aa5b7;font-size:11px;margin-top:22px}
-@media(max-width:800px){.layout{grid-template-columns:1fr;gap:16px}.intro{padding:15px 3px 4px}.intro h1{font-size:38px}.process{grid-template-columns:repeat(3,1fr);gap:7px;margin-top:20px}.process-item{padding:9px;align-items:flex-start;gap:7px}.process-number{width:25px;height:25px}.process-copy strong{font-size:11px}.process-copy span{display:none}.demo-note{display:none}.panel{min-height:0;padding:25px}.topbar{margin-bottom:17px}}
-@media(max-width:480px){.shell{width:min(100% - 24px,520px);padding-top:12px}.top-label{font-size:10px}.intro h1{font-size:33px;letter-spacing:-1.2px}.intro>p{font-size:14px}.process{grid-template-columns:1fr}.process-item{align-items:center}.process-copy span{display:block}.panel{padding:21px 18px;border-radius:19px}.panel-head{margin-bottom:19px}.setup-grid{grid-template-columns:1fr}.qr-wrap{grid-row:1}.qr-wrap img{width:178px;height:178px}}
+/* Native foundation; no remote fonts or legacy theme fallbacks. */
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; }
+button, input, select, textarea { font: inherit; }
+
+/* ==========================================================================
+   Midnight Editorial design system — Phase 03.01
+   Scoped by .editorial-ui, now activated in the shared base template.
+   All reusable component classes use ed-*.
+   Shared shell uses Phase 03.02; child compositions and motion stay intact.
+   ========================================================================== */
+
+/* 01. Design tokens */
+.editorial-ui {
+  --ed-ground: #050505;
+  --ed-panel: #111111;
+  --ed-ground-secondary: var(--ed-panel);
+  --ed-interactive: #1A1A1A;
+  --ed-hairline: #333333;
+  --ed-ink: #EBEBEB;
+  --ed-ink-secondary: #B8B8B8;
+  --ed-ink-muted: #A3A3A3;
+  --ed-accent: #FF6B50;
+  --ed-accent-hover: #FF846E;
+  --ed-accent-foreground: #050505;
+  --ed-success: #90D4B0;
+  --ed-control-border: #808080;
+  --ed-focus: #FF6B50;
+  --ed-qr-paper: #FFFFFF;
+  --ed-font-ui: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Arial, sans-serif;
+  --ed-font-display: var(--ed-font-ui);
+  --ed-weight-display: 800;
+  --ed-label-size: clamp(.8125rem, .79rem + .12vw, .875rem);
+  --ed-copy-size: 1rem;
+  --ed-space-1: .25rem;
+  --ed-space-2: .5rem;
+  --ed-space-3: .75rem;
+  --ed-space-4: 1rem;
+  --ed-space-5: 1.5rem;
+  --ed-space-6: 2rem;
+  --ed-space-7: 3rem;
+  --ed-space-8: 4.5rem;
+  --ed-space-9: 7rem;
+  --ed-page-gutter: clamp(1rem, 4vw, 4rem);
+  --ed-content-width: 76rem;
+  --ed-reading-width: 62ch;
+  --ed-radius-control: 12px;
+  --ed-radius-panel: 24px;
+  --ed-focus-width: 3px;
+  --ed-duration: 160ms;
+  --ed-easing: ease-out;
+  --ed-reveal-distance: 20px;
+  --ed-stagger-step: 70ms;
+  color-scheme: dark;
+  color: var(--ed-ink);
+  background: var(--ed-ground);
+  font-family: var(--ed-font-ui);
+  font-size: var(--ed-copy-size);
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.editorial-ui,
+.editorial-ui :where(*, *::before, *::after) {
+  box-sizing: border-box;
+  box-shadow: none;
+  text-shadow: none;
+}
+
+/* 02. Typography — local Inter when installed, then Vietnamese-capable system fonts.
+   No font download is required; generous heading leading protects diacritics. */
+.editorial-ui :where(h1, h2, h3, h4, h5, h6, p) {
+  margin-block: 0;
+}
+
+.editorial-ui :where(h1, h2, h3, h4, h5, h6, .ed-headline, .ed-display) {
+  font-family: var(--ed-font-display);
+  font-weight: var(--ed-weight-display);
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.editorial-ui .ed-display { font-size: clamp(3rem, 7vw, 7rem); }
+.editorial-ui :where(h1, .ed-headline) { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+.editorial-ui h2 { font-size: clamp(2rem, 3.5vw, 3rem); }
+.editorial-ui h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); }
+.editorial-ui :where(h4, h5, h6) { font-size: 1.375rem; }
+
+.editorial-ui .ed-accent {
+  color: var(--ed-accent);
+  font-family: var(--ed-font-display);
+  font-style: normal;
+  font-weight: var(--ed-weight-display);
+}
+
+.editorial-ui :where(.ed-label, .ed-eyebrow, .ed-field-label) {
+  font-family: var(--ed-font-ui);
+  font-size: var(--ed-label-size);
+  font-weight: 500;
+  letter-spacing: .06em;
+  line-height: 1.65;
+  text-transform: uppercase;
+}
+
+.editorial-ui .ed-copy { max-inline-size: var(--ed-reading-width); }
+.editorial-ui .ed-secondary { color: var(--ed-ink-secondary); }
+/* Both secondary and muted copy meet 4.5:1 on every dark surface. */
+.editorial-ui .ed-muted { color: var(--ed-ink-muted); }
+
+.editorial-ui a {
+  color: var(--ed-accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+  transition: color var(--ed-duration) var(--ed-easing),
+    background-color var(--ed-duration) var(--ed-easing),
+    border-color var(--ed-duration) var(--ed-easing);
+}
+
+.editorial-ui a:hover { text-decoration-thickness: 2px; }
+
+/* 03. Spacing and layout primitives */
+.editorial-ui .ed-container {
+  inline-size: 100%;
+  max-inline-size: var(--ed-content-width);
+  margin-inline: auto;
+  padding-inline: var(--ed-page-gutter);
+}
+
+.editorial-ui .ed-section { padding-block: clamp(2rem, 6vw, 5rem); }
+.editorial-ui .ed-stack { display: flex; flex-direction: column; gap: var(--ed-space-5); }
+.editorial-ui .ed-stack-tight { display: flex; flex-direction: column; gap: var(--ed-space-3); }
+.editorial-ui .ed-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ed-space-4); }
+.editorial-ui .ed-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+.editorial-ui .ed-columns > * { min-inline-size: 0; }
+.editorial-ui .ed-surface-secondary { background: var(--ed-ground-secondary); }
+/* Reusable panel skin; shared-shell spacing is responsive below. */
+.editorial-ui .panel {
+  padding: var(--ed-space-6);
+  border: 1px solid var(--ed-hairline);
+  border-radius: var(--ed-radius-panel);
+  background: var(--ed-panel);
+}
+
+/* 04. Hairline rules — decorative separators, not control boundaries */
+.editorial-ui :where(hr, .ed-rule) {
+  block-size: 0;
+  margin-block: var(--ed-space-6);
+  border: 0;
+  border-block-start: 1px solid var(--ed-hairline);
+}
+.editorial-ui .ed-rule-accent { border-block-start-color: var(--ed-accent); }
+
+/* 05. Buttons — dark foreground on the accent fill, explicit hover colors. */
+.editorial-ui .ed-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ed-space-3);
+  min-block-size: 48px;
+  max-inline-size: 100%;
+  padding: .875rem 1.5rem;
+  border: 1px solid var(--ed-accent);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-accent);
+  color: var(--ed-accent-foreground);
+  font-family: var(--ed-font-ui);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--ed-duration) var(--ed-easing),
+    background-color var(--ed-duration) var(--ed-easing),
+    border-color var(--ed-duration) var(--ed-easing);
+}
+.editorial-ui .ed-button:where(:not(:disabled):not([aria-disabled='true'])):hover {
+  border-color: var(--ed-accent-hover);
+  background: var(--ed-accent-hover);
+  text-decoration: none;
+}
+.editorial-ui .ed-button-secondary {
+  border-color: var(--ed-control-border);
+  background: var(--ed-interactive);
+  color: var(--ed-ink);
+}
+.editorial-ui .ed-button-secondary:where(:not(:disabled):not([aria-disabled='true'])):hover {
+  border-color: var(--ed-focus);
+  background: var(--ed-panel);
+}
+.editorial-ui .ed-button-block { inline-size: 100%; }
+
+.editorial-ui :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: var(--ed-focus-width) solid var(--ed-focus);
+  outline-offset: 4px;
+}
+
+.editorial-ui :is(button, input, select, textarea):disabled,
+.editorial-ui .ed-button[aria-disabled='true'] {
+  border-color: var(--ed-control-border);
+  background: var(--ed-interactive);
+  color: var(--ed-ink-muted);
+  cursor: not-allowed;
+}
+/* aria-disabled communicates state only; future links require behavior as well.
+   Prefer native disabled buttons for unavailable actions. */
+
+/* 06. Form controls — preserve native form submission and validation */
+.editorial-ui .ed-field { display: grid; gap: var(--ed-space-2); }
+.editorial-ui .ed-field-label { display: block; color: var(--ed-ink-secondary); }
+.editorial-ui :where(.ed-input, .ed-select, .ed-textarea) {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 48px;
+  padding: .875rem 1rem;
+  border: 1px solid var(--ed-control-border);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-interactive);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+  transition: border-color var(--ed-duration) var(--ed-easing),
+    background-color var(--ed-duration) var(--ed-easing);
+}
+.editorial-ui .ed-textarea { min-block-size: 9rem; resize: vertical; }
+.editorial-ui :where(.ed-input, .ed-textarea)::placeholder { color: var(--ed-ink-muted); opacity: 1; }
+.editorial-ui :where(.ed-input, .ed-select, .ed-textarea):focus { border-color: var(--ed-focus); }
+.editorial-ui :where(.ed-input, .ed-select, .ed-textarea)[aria-invalid='true'] {
+  border-color: var(--ed-accent);
+  border-inline-start-width: 3px;
+}
+.editorial-ui :where(.ed-field-help, .ed-field-error) { font-size: .875rem; line-height: 1.7; }
+.editorial-ui .ed-field-help { color: var(--ed-ink-secondary); }
+.editorial-ui .ed-field-error { color: var(--ed-accent); }
+/* Future markup must connect help/errors with aria-describedby and use text. */
+
+/* 07. Flash messages — include an explicit visible success/error label */
+.editorial-ui .ed-flash {
+  padding: var(--ed-space-4);
+  border: 1px solid var(--ed-hairline);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-panel);
+  color: var(--ed-ink);
+  font-size: .9375rem;
+}
+.editorial-ui .ed-flash-label { display: block; font-weight: 600; }
+.editorial-ui .ed-flash-success { border-inline-start: 3px solid var(--ed-success); padding-inline-start: var(--ed-space-4); }
+.editorial-ui .ed-flash-error { border-inline-start: 3px double var(--ed-accent); padding-inline-start: var(--ed-space-4); }
+.editorial-ui .ed-flash-error .ed-flash-label { color: var(--ed-accent); }
+.editorial-ui .ed-flash-success .ed-flash-label { color: var(--ed-success); }
+/* Child templates supply feedback roles and labels; CSS cannot announce them. */
+
+/* 08. Progress indicators — use an ordered list and aria-current="step" */
+.editorial-ui .ed-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ed-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.editorial-ui .ed-progress-step {
+  flex: 1 1 10rem;
+  padding-block: var(--ed-space-3);
+  border-block-start: 1px solid var(--ed-hairline);
+  color: var(--ed-ink-secondary);
+}
+.editorial-ui .ed-progress-step[aria-current='step'] {
+  border-block-start: 2px solid var(--ed-accent);
+  color: var(--ed-ink);
+  font-weight: 600;
+}
+.editorial-ui .ed-progress-number { display: block; font-variant-numeric: tabular-nums; }
+.editorial-ui :where(.ed-progress-complete, .ed-progress-step.done) .ed-progress-number {
+  color: var(--ed-success);
+  font-weight: 600;
+}
+/* Render a checkmark and completion text in markup; do not infer from color. */
+
+/* 09. QR-code framing — preserve the generated image's own quiet zone */
+.editorial-ui .ed-qr-frame {
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  padding: var(--ed-space-5);
+  border: 1px solid var(--ed-hairline);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-qr-paper);
+}
+.editorial-ui .ed-qr-frame img {
+  display: block;
+  inline-size: 240px;
+  max-inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+/* 10. OTP fields — one native text input; never convert the token to a number */
+.editorial-ui .ed-otp {
+  min-block-size: 64px;
+  font-family: var(--ed-font-ui);
+  font-size: clamp(1.25rem, 4vw, 1.75rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .3em;
+  text-align: center;
+  text-indent: .3em;
+}
+/* Pair ed-otp with ed-input. Keep name, inputmode, pattern, maxlength,
+   autocomplete, required and other existing form attributes unchanged. */
+
+/* 11. Status indicators — visible state text is mandatory */
+.editorial-ui .ed-status {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--ed-space-2);
+  color: var(--ed-ink);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.editorial-ui .ed-status-mark { font-weight: 600; }
+.editorial-ui .ed-status-attention { color: var(--ed-accent); }
+/* Supply distinct marks and state words in markup, with decorative marks hidden
+   from assistive technology when they duplicate the adjacent state text. */
+
+/* 12. Data rows and tables — preserve readable labels, values and wrapping. */
+.editorial-ui .ed-data-list { margin: 0; }
+.editorial-ui .ed-data-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--ed-space-4);
+  padding-block: var(--ed-space-4);
+  border-block-end: 1px solid var(--ed-hairline);
+}
+.editorial-ui .ed-data-row dt { color: var(--ed-ink-secondary); }
+.editorial-ui .ed-data-row dd { margin: 0; }
+.editorial-ui .ed-table-scroll { max-inline-size: 100%; overflow-x: auto; }
+.editorial-ui .ed-table { inline-size: 100%; border-collapse: collapse; font-size: .9375rem; }
+.editorial-ui .ed-table caption { padding-block-end: var(--ed-space-4); text-align: start; }
+.editorial-ui .ed-table :where(th, td) {
+  padding: var(--ed-space-4);
+  border-block-end: 1px solid var(--ed-hairline);
+  text-align: start;
+  vertical-align: top;
+}
+.editorial-ui .ed-table th { font-weight: 600; }
+/* Keep native table semantics; label a focusable scroll region when needed. */
+
+/* 13. Responsive design — logical properties support zoom and long content */
+@media (max-width: 50rem) {
+  .editorial-ui .ed-columns { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 30rem) {
+  .editorial-ui .ed-data-row { grid-template-columns: minmax(0, 1fr); gap: var(--ed-space-2); }
+  .editorial-ui .ed-progress { flex-direction: column; gap: var(--ed-space-3); }
+  .editorial-ui .ed-progress-step { flex-basis: auto; }
+  .editorial-ui .ed-qr-frame { padding: var(--ed-space-4); }
+  .editorial-ui .ed-button { padding-inline: var(--ed-space-4); }
+}
+
+/* 14. Motion foundation and reduced-motion accessibility
+   Optional entrance animations only: the resting state is always visible.
+   No animation-fill-mode keeps content hidden during a stagger delay. */
+.editorial-ui .ed-fade { opacity: 1; }
+.editorial-ui .ed-reveal { opacity: 1; transform: none; }
+.editorial-ui .ed-stagger-1 { --ed-stagger-index: 1; }
+.editorial-ui .ed-stagger-2 { --ed-stagger-index: 2; }
+.editorial-ui .ed-stagger-3 { --ed-stagger-index: 3; }
+.editorial-ui .ed-stagger-4 { --ed-stagger-index: 4; }
+.editorial-ui .ed-stagger-5 { --ed-stagger-index: 5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .editorial-ui .ed-fade { animation: ed-foundation-fade 360ms ease-out; }
+  .editorial-ui .ed-reveal {
+    animation: ed-foundation-reveal 420ms ease-out;
+    animation-delay: calc(var(--ed-stagger-index, 0) * var(--ed-stagger-step));
+  }
+}
+@keyframes ed-foundation-fade { from { opacity: .85; } to { opacity: 1; } }
+@keyframes ed-foundation-reveal {
+  from { opacity: .85; transform: translateY(var(--ed-reveal-distance)); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-ui,
+  .editorial-ui :where(*, *::before, *::after) {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   Phase 03.02 — Midnight shared layout and navigation.
+   Form-first DOM; responsive grid placement keeps child compositions intact.
+   ========================================================================== */
+
+/* Shared landmarks and navigation */
+.editorial-ui.ed-app {
+  min-block-size: 100vh;
+  min-block-size: 100svh;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+}
+/* Navigation remains in normal flow, including short screens and zoom. */
+.editorial-ui .ed-site-header {
+  border-block-end: 1px solid var(--ed-hairline);
+  background: var(--ed-panel);
+}
+.editorial-ui .ed-site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--ed-space-2) var(--ed-space-4);
+  min-block-size: 72px;
+  padding-block: var(--ed-space-3);
+}
+.editorial-ui .ed-wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  max-inline-size: 100%;
+  padding-block: var(--ed-space-2);
+  color: var(--ed-ink);
+  font-family: var(--ed-font-display);
+  font-size: 1.25rem;
+  font-weight: var(--ed-weight-display);
+  letter-spacing: -.015em;
+  line-height: 1.2;
+  text-decoration: none;
+}
+.editorial-ui .ed-wordmark:hover { text-decoration: none; }
+.editorial-ui .ed-wordmark-period { color: var(--ed-accent); }
+.editorial-ui .ed-nav-label {
+  min-inline-size: 0;
+  color: var(--ed-ink-secondary);
+  text-align: end;
+}
+
+/* Desktop context leads visually; the form-first DOM is retained.
+   Mirror the tracks to preserve panel width; smaller screens follow DOM order. */
+.editorial-ui .ed-shell {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  grid-template-areas: "context content";
+  align-items: start;
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-block: clamp(1.5rem, 4vw, 3.5rem);
+}
+.editorial-ui .ed-shell-context {
+  grid-area: context;
+  min-inline-size: 0;
+  padding-block-start: var(--ed-space-4);
+}
+.editorial-ui .ed-shell-context h2 {
+  max-inline-size: 15ch;
+  margin-block: var(--ed-space-4) var(--ed-space-5);
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+}
+.editorial-ui .ed-shell-description {
+  max-inline-size: 45ch;
+  color: var(--ed-ink-secondary);
+  font-size: .9375rem;
+}
+.editorial-ui .ed-shell-progress {
+  display: grid;
+  gap: 0;
+  margin-block-start: var(--ed-space-6);
+}
+.editorial-ui .ed-shell-progress .ed-progress-step {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  column-gap: var(--ed-space-3);
+  padding-block: var(--ed-space-4);
+  font-size: .875rem;
+}
+.editorial-ui .ed-shell-progress .ed-progress-number {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  align-self: start;
+  min-block-size: 2rem;
+  border: 1px solid var(--ed-hairline);
+  border-radius: .5rem;
+  background: var(--ed-interactive);
+}
+.editorial-ui .ed-shell-progress [aria-current='step'] .ed-progress-number {
+  border-color: var(--ed-accent);
+  color: var(--ed-accent);
+}
+.editorial-ui .ed-shell-progress .done .ed-progress-number { border-color: var(--ed-success); }
+.editorial-ui .ed-shell-progress strong { font-weight: 500; }
+.editorial-ui .ed-shell-progress .active strong { font-weight: 600; }
+.editorial-ui .ed-progress-description { color: var(--ed-ink-secondary); font-size: .8125rem; }
+.editorial-ui .ed-shell-note {
+  margin-block-start: var(--ed-space-5);
+  padding-block-start: var(--ed-space-4);
+  border-block-start: 1px solid var(--ed-hairline);
+  color: var(--ed-ink-secondary);
+  font-size: .8125rem;
+}
+/* Inherit the reusable .panel background, border and 24px radius. */
+.editorial-ui .ed-shell-content {
+  grid-area: content;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: clamp(1rem, 3vw, 2.5rem);
+  scroll-margin-block-start: var(--ed-space-4);
+}
+.editorial-ui .ed-shell-content:focus {
+  outline: var(--ed-focus-width) solid var(--ed-focus);
+  outline-offset: 4px;
+}
+.editorial-ui .ed-site-footer {
+  padding-block: var(--ed-space-5);
+  border-block-start: 1px solid var(--ed-hairline);
+  color: var(--ed-ink-secondary);
+  font-size: var(--ed-label-size);
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+/* Keyboard bypass link: the only new destination is the existing content slot. */
+.editorial-ui .ed-skip-link {
+  position: absolute;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  z-index: 10;
+  max-inline-size: calc(100% - 1rem);
+  padding: var(--ed-space-3);
+  background: var(--ed-ground);
+  color: var(--ed-ink);
+  transform: translateY(calc(-100% - 1rem));
+}
+.editorial-ui .ed-skip-link:focus { transform: none; }
+.editorial-ui .ed-sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Page-title styling is independent of the semantic heading level. */
+.editorial-ui .ed-shell-content .ed-auth-title {
+  margin: 0;
+  font-family: var(--ed-font-display);
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: var(--ed-weight-display);
+  letter-spacing: -.015em;
+  line-height: 1.2;
+}
+
+/* Stack in DOM order on tablets, phones and high-zoom viewports.
+   Neither navigation nor panels have a fixed height or clip focused controls. */
+@media (max-width: 63.999rem) {
+  .editorial-ui .ed-shell {
+    max-inline-size: 42rem;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "content" "context";
+    gap: var(--ed-space-6);
+  }
+  .editorial-ui .ed-shell-context {
+    padding-block-start: var(--ed-space-6);
+    border-block-start: 1px solid var(--ed-hairline);
+  }
+  .editorial-ui .ed-shell-context h2 { max-inline-size: 22ch; }
+  .editorial-ui .ed-shell-description { max-inline-size: var(--ed-reading-width); }
+}
+@media (max-width: 30rem) {
+  .editorial-ui .ed-site-nav { gap: var(--ed-space-2) var(--ed-space-3); }
+  .editorial-ui .ed-nav-label { max-inline-size: 15ch; }
+}
+@media (min-width: 64rem) and (max-height: 48rem) {
+  .editorial-ui .ed-shell { padding-block: var(--ed-space-5); }
+}
+
+/* ==========================================================================
+   Phase 02.03 — editorial login and registration composition.
+   Composition retained; uses the Midnight foundation components above.
+   ========================================================================== */
+.editorial-ui .ed-auth {
+  display: grid;
+  gap: clamp(1.5rem, 2.5vw, 2rem);
+  inline-size: 100%;
+  max-inline-size: 34rem;
+  min-inline-size: 0;
+}
+.editorial-ui .ed-auth-header { display: grid; gap: var(--ed-space-3); }
+.editorial-ui .ed-auth-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ed-space-2) var(--ed-space-4);
+  padding-block-end: var(--ed-space-4);
+  border-block-end: 1px solid var(--ed-hairline);
+  color: var(--ed-ink-secondary);
+}
+.editorial-ui .ed-auth .ed-auth-title {
+  font-size: clamp(2.5rem, 4.25vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.editorial-ui .ed-auth-intro { max-inline-size: 42ch; color: var(--ed-ink-secondary); font-size: .9375rem; }
+.editorial-ui .ed-auth-form { display: grid; gap: var(--ed-space-5); min-inline-size: 0; }
+.editorial-ui .ed-auth-fields { gap: var(--ed-space-5); min-inline-size: 0; }
+.editorial-ui .ed-auth .ed-field { min-inline-size: 0; }
+.editorial-ui .ed-auth-submit { justify-content: space-between; gap: var(--ed-space-4); }
+.editorial-ui .ed-auth-submit > [aria-hidden='true'] { flex: none; }
+.editorial-ui .ed-auth-feedback { min-inline-size: 0; overflow-wrap: anywhere; }
+.editorial-ui .ed-auth-feedback .ed-flash p { margin-block-start: var(--ed-space-2); }
+.editorial-ui .ed-auth-alternate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--ed-space-4);
+  padding-block-start: var(--ed-space-4);
+  border-block-start: 1px solid var(--ed-hairline);
+  color: var(--ed-ink-secondary);
+  font-size: .875rem;
+}
+.editorial-ui .ed-auth-alternate a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ed-space-2);
+  min-block-size: 44px;
+  padding-block: var(--ed-space-2);
+}
+@media (max-width: 30rem) {
+  .editorial-ui .ed-auth { gap: var(--ed-space-5); }
+  .editorial-ui .ed-auth-fields { gap: var(--ed-space-4); }
+  .editorial-ui .ed-auth-alternate { flex-direction: column; align-items: start; }
+}
+/* Reduce vertical spacing on short, wide viewports without hiding content. */
+@media (min-width: 50.001rem) and (max-height: 48rem) {
+  .editorial-ui .ed-auth { gap: 1.25rem; }
+  .editorial-ui .ed-auth-header { gap: var(--ed-space-2); }
+  .editorial-ui .ed-auth .ed-auth-title { font-size: 2.75rem; }
+  .editorial-ui .ed-auth-fields { gap: var(--ed-space-4); }
+  .editorial-ui .ed-auth-form { gap: 1.25rem; }
+}
+
+/* ==========================================================================
+   Credential-page presentation, introduced in Phase 03.03.
+   Reused by Setup and Verify in Phase 03.04 for consistent native fields,
+   headings, feedback and actions. Shared-shell styles remain independent.
+   ========================================================================== */
+.editorial-ui .ed-credentials {
+  gap: var(--ed-space-5);
+  margin-inline: auto;
+}
+.editorial-ui .ed-credentials .ed-auth-title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+.editorial-ui .ed-credentials .ed-auth-intro {
+  max-inline-size: 38ch;
+  font-size: 1rem;
+}
+.editorial-ui .ed-credentials .ed-field-label {
+  font-size: .875rem;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 1.5;
+  text-transform: none;
+}
+.editorial-ui .ed-credentials .ed-auth-submit {
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.editorial-ui .ed-credentials .ed-auth-feedback .ed-flash {
+  background: var(--ed-interactive);
+}
+.editorial-ui .ed-credentials .ed-auth-alternate {
+  justify-content: flex-start;
+  gap: var(--ed-space-2) var(--ed-space-3);
+  font-size: .9375rem;
+}
+.editorial-ui .ed-credentials .ed-auth-alternate a {
+  max-inline-size: 100%;
+  font-weight: 600;
+}
+@media (max-width: 30rem), (min-width: 50.001rem) and (max-height: 48rem) {
+  .editorial-ui .ed-credentials { gap: 1.25rem; }
+}
+
+/* ==========================================================================
+   Phase 03.04 — Midnight enrollment and pending-verification composition.
+   Keep the generated QR and single native OTP input functional and unmodified.
+   ========================================================================== */
+.editorial-ui .ed-twofactor .ed-enrollment {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ed-space-5);
+  align-items: start;
+  min-inline-size: 0;
+}
+.editorial-ui .ed-twofactor .ed-enrollment-qr {
+  display: grid;
+  justify-items: center;
+  gap: var(--ed-space-3);
+  min-inline-size: 0;
+  margin: 0;
+}
+/* 274px frame = 240px image + 32px white padding + 2px border.
+   Shrink only when the available panel width requires it; never clip the image. */
+.editorial-ui .ed-twofactor .ed-qr-frame {
+  display: grid;
+  place-items: center;
+  inline-size: 274px;
+  max-inline-size: 100%;
+  padding: var(--ed-space-4);
+  background: var(--ed-qr-paper);
+}
+.editorial-ui .ed-twofactor .ed-qr-frame img {
+  inline-size: 100%;
+  max-inline-size: 240px;
+  block-size: auto;
+  aspect-ratio: auto;
+}
+.editorial-ui .ed-twofactor .ed-enrollment-qr figcaption {
+  color: var(--ed-ink-secondary);
+  text-align: center;
+}
+.editorial-ui .ed-twofactor .ed-enrollment-steps {
+  display: grid;
+  gap: var(--ed-space-4);
+  margin: 0;
+  padding-inline-start: 1.5rem;
+  color: var(--ed-ink-secondary);
+  font-size: .9375rem;
+  line-height: 1.7;
+  list-style: decimal;
+}
+.editorial-ui .ed-twofactor .ed-enrollment-steps li { padding-inline-start: var(--ed-space-2); }
+.editorial-ui .ed-twofactor .ed-enrollment-steps li::marker {
+  color: var(--ed-accent);
+  font-family: var(--ed-font-ui);
+  font-size: .8125rem;
+  font-weight: 500;
+}
+.editorial-ui .ed-twofactor .ed-twofactor-note {
+  display: grid;
+  gap: var(--ed-space-3);
+  padding-block-start: var(--ed-space-4);
+  border-block-start: 1px solid var(--ed-hairline);
+  color: var(--ed-ink-secondary);
+  font-size: .875rem;
+  line-height: 1.7;
+}
+.editorial-ui .ed-twofactor .ed-otp {
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .35em;
+  text-indent: .35em;
+}
+.editorial-ui .ed-twofactor .ed-verification-account {
+  padding: var(--ed-space-4);
+  border: 1px solid var(--ed-hairline);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-interactive);
+  font-size: 1rem;
+}
+.editorial-ui .ed-twofactor .ed-verification-account .ed-data-row {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ed-space-2);
+  padding: 0;
+  border: 0;
+}
+.editorial-ui .ed-twofactor .ed-verification-account dd { min-inline-size: 0; overflow-wrap: anywhere; }
+.editorial-ui .ed-twofactor .ed-twofactor-instructions { color: var(--ed-ink-secondary); font-size: .9375rem; }
+@media (min-width: 75rem) {
+  .editorial-ui .ed-twofactor .ed-enrollment {
+    grid-template-columns: 274px minmax(0, 1fr);
+    gap: var(--ed-space-5);
+  }
+}
+
+/* ==========================================================================
+   Phase 03.05 — Midnight security profile.
+   State words, branch expressions and available actions stay in the template;
+   color and decorative marks reinforce the existing text without replacing it.
+   ========================================================================== */
+.editorial-ui .ed-profile .ed-profile-summary {
+  display: grid;
+  gap: var(--ed-space-3);
+  padding: var(--ed-space-5);
+  border: 1px solid var(--ed-hairline);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-interactive);
+}
+/* Preserve the status title's original size after correcting h3 to h2. */
+.editorial-ui .ed-profile .ed-profile-status-title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+}
+.editorial-ui .ed-profile .ed-profile-confirmed { color: var(--ed-success); }
+.editorial-ui .ed-profile .ed-profile-explanation {
+  color: var(--ed-ink-secondary);
+  font-size: .9375rem;
+  line-height: 1.7;
+}
+.editorial-ui .ed-profile .ed-profile-data {
+  padding-inline: var(--ed-space-4);
+  border: 1px solid var(--ed-hairline);
+  border-radius: var(--ed-radius-control);
+  background: var(--ed-interactive);
+  font-size: 1rem;
+}
+.editorial-ui .ed-profile .ed-profile-data dt {
+  font-size: .875rem;
+  letter-spacing: normal;
+  text-transform: none;
+}
+.editorial-ui .ed-profile .ed-profile-data dd { min-inline-size: 0; overflow-wrap: anywhere; }
+.editorial-ui .ed-profile .ed-profile-data .ed-data-row:last-child { border-block-end: 0; }
+.editorial-ui .ed-profile .ed-status { flex-wrap: wrap; }
+.editorial-ui .ed-profile .ed-status-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 1.5rem;
+  min-block-size: 1.5rem;
+  border: 1px solid var(--ed-hairline);
+  border-radius: 50%;
+  background: var(--ed-panel);
+}
+.editorial-ui .ed-profile .ed-profile-status-detail {
+  display: block;
+  margin-block-start: var(--ed-space-2);
+  color: var(--ed-accent);
+  font-size: .875rem;
+  font-weight: 600;
+}
+.editorial-ui .ed-profile .ed-profile-actions {
+  gap: var(--ed-space-4);
+  padding-block-start: var(--ed-space-4);
+  border-block-start: 1px solid var(--ed-hairline);
+}
+
+/* ==========================================================================
+   Phase 02.06 — login-only signature typography and progressive motion.
+   Intentional type-only identity; no decorative image dependency.
+   Motion selectors, translation properties and viewport gates are preserved.
+   ========================================================================== */
+.editorial-ui .ed-login-identity { container-type: inline-size; min-inline-size: 0; }
+.editorial-ui .ed-login-identity .ed-split-wordmark {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  inline-size: 100%;
+  padding: clamp(1rem, 2vw, 2rem) 8%;
+  margin-block-end: var(--ed-space-5);
+  overflow: clip;
+  color: var(--ed-ink);
+  font-family: var(--ed-font-display);
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(3rem, 26cqi, 8rem);
+  font-weight: var(--ed-weight-display);
+  letter-spacing: -.045em;
+  line-height: .84;
+  pointer-events: none;
+  user-select: none;
+}
+.editorial-ui .ed-login-identity .ed-split-line {
+  position: relative;
+  display: block;
+  inline-size: max-content;
+  white-space: nowrap;
+}
+.editorial-ui .ed-login-identity .ed-split-upper { z-index: 2; justify-self: start; margin-inline-start: 10%; }
+.editorial-ui .ed-login-identity .ed-split-lower { z-index: 1; justify-self: end; }
+.editorial-ui .ed-login-identity .ed-split-period { color: var(--ed-accent); }
+.editorial-ui .ed-login-identity .ed-login-context-title {
+  max-inline-size: 25ch;
+  margin-block: var(--ed-space-4) var(--ed-space-3);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+}
+.editorial-ui .ed-login-identity .ed-shell-description { font-size: .875rem; }
+/* Only sufficiently wide and tall viewports animate; no hidden initial state. */
+@media (prefers-reduced-motion: no-preference) and (min-width: 64rem) and (min-height: 48rem) {
+  .editorial-ui .ed-login-identity .ed-split-upper {
+    transform: translate3d(var(--ed-split-upper-x, 0px), var(--ed-split-upper-y, 0px), 0);
+  }
+  .editorial-ui .ed-login-identity .ed-split-lower {
+    transform: translate3d(var(--ed-split-lower-x, 0px), var(--ed-split-lower-y, 0px), 0);
+  }
+
+  .editorial-ui .ed-login-identity [data-motion='active'] .ed-split-line { will-change: transform; }
+}
+@media (max-width: 63.999rem), (max-height: 47.999rem) {
+  .editorial-ui .ed-login-identity .ed-split-wordmark {
+    padding-block: var(--ed-space-3);
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-size: clamp(3rem, 22cqi, 5rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .editorial-ui .ed-login-identity .ed-split-line { transform: none; }
+}

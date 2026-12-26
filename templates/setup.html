@@ -1,11 +1,51 @@
 {% extends 'base.html' %}
-{% block title %}B&#7853;t x&#225;c th&#7921;c 2FA{% endblock %}
+{% block title %}Bật xác thực 2FA{% endblock %}
 {% block content %}
-<div class="panel-head"><div><h2>B&#7853;t x&#225;c th&#7921;c 2FA</h2><p class="panel-subtitle">Li&#234;n k&#7871;t t&#224;i kho&#7843;n v&#7899;i &#7913;ng d&#7909;ng x&#225;c th&#7921;c tr&#234;n &#273;i&#7879;n tho&#7841;i.</p></div><span class="step-pill">B&#432;&#7899;c 2 / 3</span></div>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for category, msg in messages %}<div class="alert alert-{{ category }}">{{ msg }}</div>{% endfor %}{% endwith %}
-<div class="setup-grid"><div>
-  <div class="setup-steps"><div class="setup-step"><b>1</b><span>M&#7903; Google Authenticator, Microsoft Authenticator ho&#7863;c app TOTP kh&#225;c.</span></div><div class="setup-step"><b>2</b><span>Ch&#7841;m n&#250;t <strong>+</strong> v&#224; qu&#233;t m&#227; QR b&#234;n c&#7841;nh.</span></div><div class="setup-step"><b>3</b><span>Nh&#7853;p m&#227; 6 s&#7889; &#273;ang hi&#7875;n th&#7883; &#273;&#7875; x&#225;c nh&#7853;n.</span></div></div>
-</div><div class="qr-wrap"><img src="{{ qr_path }}" alt="M&#227; QR thi&#7871;t l&#7853;p x&#225;c th&#7921;c 2FA"></div></div>
-<div class="tips">M&#227; QR ch&#7913;a kh&#243;a b&#237; m&#7853;t TOTP c&#7911;a t&#224;i kho&#7843;n. Sau khi x&#225;c nh&#7853;n m&#227; 6 s&#7889;, m&#225;y ch&#7911; l&#432;u kh&#243;a v&#224; x&#243;a &#7843;nh QR. Tr&#236;nh duy&#7879;t n&#224;y s&#7869; &#273;&#432;&#7907;c tin c&#7853;y 30 ng&#224;y; tr&#236;nh duy&#7879;t ho&#7863;c thi&#7871;t b&#7883; kh&#225;c s&#7869; c&#7847;n m&#227; TOTP.</div>
-<form method="post"><div class="field"><label for="token">M&#227; x&#225;c th&#7921;c 6 s&#7889;</label><input class="token" id="token" name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required autofocus></div><button class="btn" type="submit">X&#225;c nh&#7853;n v&#224; b&#7853;t 2FA</button></form>
+<div class="ed-auth ed-twofactor ed-credentials">
+  <header class="ed-auth-header">
+    <p class="ed-label ed-auth-kicker"><span>Thiết lập TOTP</span><span>Bước 2 / 3</span></p>
+    <h1 class="ed-auth-title" id="setup-title">Bật xác thực 2FA<span class="ed-accent">.</span></h1>
+    <p class="ed-auth-intro" id="setup-instructions">Liên kết tài khoản với ứng dụng xác thực trên điện thoại.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="ed-stack-tight ed-auth-feedback">
+        {% for category, msg in messages %}
+          <div class="ed-flash ed-flash-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}" aria-atomic="true">
+            <strong class="ed-flash-label">{% if category == 'error' %}Cần kiểm tra{% elif category == 'success' %}Thành công{% else %}Thông báo{% endif %}</strong>
+            <p>{{ msg }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="ed-enrollment">
+    <figure class="ed-enrollment-qr">
+      <div class="ed-qr-frame">
+        <img src="{{ qr_path }}" alt="Mã QR thiết lập xác thực 2FA">
+      </div>
+      <figcaption class="ed-label">Quét bằng ứng dụng xác thực</figcaption>
+    </figure>
+    <ol class="ed-enrollment-steps" aria-label="Hướng dẫn thiết lập">
+      <li>Mở Google Authenticator, Microsoft Authenticator hoặc ứng dụng TOTP khác.</li>
+      <li>Chạm nút <strong>+</strong> và quét mã QR.</li>
+      <li id="setup-code-help">Nhập mã 6 số đang hiển thị để xác nhận.</li>
+    </ol>
+  </div>
+
+  <form class="ed-auth-form" method="post" aria-labelledby="setup-title" aria-describedby="setup-instructions">
+    <div class="ed-field">
+      <label class="ed-field-label" for="token">Mã xác thực 6 số</label>
+      <input class="ed-input ed-otp" id="token" name="token" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required autofocus aria-describedby="setup-code-help">
+    </div>
+    <button class="ed-button ed-button-block ed-auth-submit" type="submit"><span>Xác nhận và bật 2FA</span></button>
+  </form>
+
+  <aside class="ed-twofactor-note" aria-label="Mã QR và trình duyệt tin cậy">
+    <p>Mã QR chứa khóa bí mật TOTP của tài khoản. Sau khi xác nhận mã 6 số, máy chủ lưu khóa và xóa ảnh QR.</p>
+    <p>Trình duyệt này sẽ được tin cậy 30 ngày; trình duyệt hoặc thiết bị khác sẽ cần mã TOTP.</p>
+  </aside>
+</div>
 {% endblock %}

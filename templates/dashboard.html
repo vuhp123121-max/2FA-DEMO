@@ -1,11 +1,60 @@
 {% extends 'base.html' %}
-{% block title %}T&#224;i kho&#7843;n{% endblock %}
+{% block title %}Tài khoản{% endblock %}
 {% block content %}
-<div class="panel-head"><div><h2>T&#224;i kho&#7843;n c&#7911;a b&#7841;n</h2><p class="panel-subtitle">B&#7843;ng &#273;i&#7873;u khi&#7875;n b&#7843;o m&#7853;t.</p></div><span class="step-pill">HO&#7840;T &#272;&#7896;NG</span></div>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for category, msg in messages %}<div class="alert alert-{{ category }}">{{ msg }}</div>{% endfor %}{% endwith %}
-<div class="security-banner"><div class="big-check">{% if two_factor_enabled %}&#10003;{% else %}!{% endif %}</div><strong>{% if two_factor_enabled %}2FA &#273;&#227; &#273;&#432;&#7907;c x&#225;c nh&#7853;n{% else %}T&#224;i kho&#7843;n ch&#432;a b&#7853;t 2FA{% endif %}</strong><p>{% if two_factor_enabled %}M&#227; 2FA &#273;&#227; &#273;&#432;&#7907;c x&#225;c nh&#7853;n khi thi&#7871;t l&#7853;p t&#224;i kho&#7843;n.{% else %}B&#7853;t x&#225;c th&#7921;c hai y&#7871;u t&#7889; &#273;&#7875; xem &#273;&#7847;y &#273;&#7911; lu&#7891;ng b&#7843;o m&#7853;t c&#7911;a website.{% endif %}</p></div>
-<div class="account-row"><span>T&#224;i kho&#7843;n</span><strong>{{ email }}</strong></div><div class="account-row"><span>X&#225;c minh m&#7853;t kh&#7849;u</span><span class="status on">&#272;&#227; x&#225;c minh</span></div><div class="account-row"><span>M&#227; x&#225;c th&#7921;c 2FA</span><span class="status {% if two_factor_enabled %}on{% else %}off{% endif %}">{% if two_factor_enabled %}&#272;ang b&#7853;t{% else %}Ch&#432;a b&#7853;t{% endif %}</span></div>
-<div class="divider"></div>
-{% if two_factor_enabled and totp_secret_available %}<div class="tips"><strong>2FA &#273;ang b&#7853;t.</strong> Tr&#236;nh duy&#7879;t n&#224;y &#273;&#432;&#7907;c ghi nh&#7899; trong 30 ng&#224;y. Tr&#236;nh duy&#7879;t ho&#7863;c thi&#7871;t b&#7883; kh&#225;c, ho&#7863;c sau khi x&#243;a cookie, s&#7869; c&#7847;n m&#227; TOTP.</div>{% elif two_factor_enabled %}<div class="tips">Kh&#243;a TOTP c&#7911;a t&#224;i kho&#7843;n n&#224;y ch&#432;a &#273;&#432;&#7907;c l&#432;u. H&#227;y thi&#7871;t l&#7853;p l&#7841;i &#273;&#7875; t&#7841;o kh&#243;a m&#7899;i.</div><a class="btn" style="display:grid;place-items:center" href="{{ url_for('setup_2fa') }}">Thi&#7871;t l&#7853;p l&#7841;i TOTP <span aria-hidden="true">&#8594;</span></a>{% else %}<a class="btn" style="display:grid;place-items:center" href="{{ url_for('setup_2fa') }}">Thi&#7871;t l&#7853;p 2FA ngay <span aria-hidden="true">&#8594;</span></a>{% endif %}
-<a class="btn secondary" style="display:grid;place-items:center;margin-top:12px" href="{{ url_for('logout') }}">&#272;&#259;ng xu&#7845;t</a>
+<div class="ed-auth ed-profile ed-credentials">
+  <header class="ed-auth-header">
+    <p class="ed-label ed-auth-kicker">Hồ sơ bảo mật</p>
+    <h1 class="ed-auth-title">Tài khoản của bạn<span class="ed-accent">.</span></h1>
+    <p class="ed-auth-intro">Bảng điều khiển bảo mật.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="ed-stack-tight ed-auth-feedback">
+        {% for category, msg in messages %}
+          <div class="ed-flash ed-flash-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}" aria-atomic="true">
+            <strong class="ed-flash-label">{% if category == 'error' %}Cần kiểm tra{% elif category == 'success' %}Thành công{% else %}Thông báo{% endif %}</strong>
+            <p>{{ msg }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <section class="ed-profile-summary" aria-labelledby="security-status-title">
+    <p class="ed-label ed-secondary">Trạng thái 2FA</p>
+    <h2 class="ed-profile-status-title" id="security-status-title">{% if two_factor_enabled %}{% if totp_secret_available %}<span class="ed-profile-confirmed">2FA đã được xác nhận</span>{% else %}<span class="ed-status-attention">Cần thiết lập lại TOTP</span>{% endif %}{% else %}Tài khoản chưa bật 2FA{% endif %}</h2>
+    <p class="ed-profile-explanation">{% if two_factor_enabled %}{% if totp_secret_available %}Mã 2FA đã được xác nhận khi thiết lập tài khoản.{% else %}2FA đã được bật, nhưng cần thiết lập lại TOTP để xác minh thiết bị.{% endif %}{% else %}Bật xác thực hai yếu tố để xem đầy đủ luồng bảo mật của website.{% endif %}</p>
+  </section>
+
+  <dl class="ed-data-list ed-profile-data">
+    <div class="ed-data-row">
+      <dt class="ed-label">Tài khoản</dt>
+      <dd>{{ email }}</dd>
+    </div>
+    <div class="ed-data-row">
+      <dt class="ed-label">Xác minh mật khẩu</dt>
+      <dd><span class="ed-status"><span class="ed-status-mark ed-profile-confirmed" aria-hidden="true">&#10003;</span><span>Đã xác minh</span></span></dd>
+    </div>
+    <div class="ed-data-row">
+      <dt class="ed-label">Mã xác thực 2FA</dt>
+      <dd>
+        <span class="ed-status"><span class="ed-status-mark" aria-hidden="true">{% if two_factor_enabled and totp_secret_available %}<span class="ed-profile-confirmed">&#10003;</span>{% else %}<span class="ed-status-attention">!</span>{% endif %}</span><span>{% if two_factor_enabled %}Đang bật{% else %}Chưa bật{% endif %}</span></span>
+        {% if two_factor_enabled and not totp_secret_available %}<span class="ed-profile-status-detail">Cần thiết lập lại TOTP</span>{% endif %}
+      </dd>
+    </div>
+  </dl>
+
+  <div class="ed-stack ed-profile-actions">
+    {% if two_factor_enabled and totp_secret_available %}
+      <p class="ed-profile-explanation"><strong>2FA đang bật.</strong> Trình duyệt này được ghi nhớ trong 30 ngày. Trình duyệt hoặc thiết bị khác, hoặc sau khi xóa cookie, sẽ cần mã TOTP.</p>
+    {% elif two_factor_enabled %}
+      <p class="ed-profile-explanation">Khóa TOTP của tài khoản này chưa được lưu. Hãy thiết lập lại để tạo khóa mới.</p>
+      <a class="ed-button ed-button-block ed-auth-submit" href="{{ url_for('setup_2fa') }}"><span>Thiết lập lại TOTP</span></a>
+    {% else %}
+      <a class="ed-button ed-button-block ed-auth-submit" href="{{ url_for('setup_2fa') }}"><span>Thiết lập 2FA ngay</span></a>
+    {% endif %}
+    <a class="ed-button ed-button-secondary ed-button-block" href="{{ url_for('logout') }}">Đăng xuất</a>
+  </div>
+</div>
 {% endblock %}

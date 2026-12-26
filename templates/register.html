@@ -1,13 +1,48 @@
 {% extends 'base.html' %}
-{% block title %}T&#7841;o t&#224;i kho&#7843;n{% endblock %}
+{% block title %}Tạo tài khoản{% endblock %}
 {% block content %}
-<div class="panel-head"><div><h2>T&#7841;o t&#224;i kho&#7843;n</h2><p class="panel-subtitle">B&#7855;t &#273;&#7847;u b&#7857;ng email v&#224; m&#7853;t kh&#7849;u c&#7911;a b&#7841;n.</p></div><span class="step-pill">B&#432;&#7899;c 1 / 3</span></div>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for category, msg in messages %}<div class="alert alert-{{ category }}">{{ msg }}</div>{% endfor %}{% endwith %}
-<form method="post">
-  <div class="field"><label for="email">&#272;&#7883;a ch&#7881; email</label><input id="email" name="email" type="email" placeholder="ban@example.com" autocomplete="email" required autofocus></div>
-  <div class="field"><label for="password">T&#7841;o m&#7853;t kh&#7849;u</label><input id="password" name="password" type="password" placeholder="T&#7889;i thi&#7875;u 6 k&#253; t&#7921;" minlength="6" autocomplete="new-password" required></div>
-  <div class="field"><label for="confirm_password">X&#225;c nh&#7853;n m&#7853;t kh&#7849;u</label><input id="confirm_password" name="confirm_password" type="password" placeholder="Nh&#7853;p l&#7841;i m&#7853;t kh&#7849;u" minlength="6" autocomplete="new-password" required></div>
-  <button class="btn" type="submit">T&#7841;o t&#224;i kho&#7843;n <span aria-hidden="true">&#8594;</span></button>
-</form>
-<p class="form-foot">&#272;&#227; c&#243; t&#224;i kho&#7843;n? <a href="{{ url_for('login') }}">&#272;&#259;ng nh&#7853;p</a></p>
+<div class="ed-auth ed-credentials">
+  <header class="ed-auth-header">
+    <p class="ed-label ed-auth-kicker"><span>Tài khoản demo</span><span>Bước 1 / 3</span></p>
+    <h1 class="ed-auth-title" id="register-title">Tạo tài khoản<span class="ed-accent">.</span></h1>
+    <p class="ed-auth-intro" id="register-instructions">Tạo tài khoản bằng email và mật khẩu.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="ed-stack-tight ed-auth-feedback">
+        {% for category, msg in messages %}
+          <div class="ed-flash ed-flash-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}" aria-atomic="true">
+            <strong class="ed-flash-label">{% if category == 'error' %}Cần kiểm tra{% elif category == 'success' %}Thành công{% else %}Thông báo{% endif %}</strong>
+            <p>{{ msg }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <form class="ed-auth-form" method="post" aria-labelledby="register-title" aria-describedby="register-instructions">
+    <div class="ed-stack ed-auth-fields">
+      <div class="ed-field">
+        <label class="ed-field-label" for="email">Địa chỉ email</label>
+        <input class="ed-input" id="email" name="email" type="email" placeholder="ban@example.com" autocomplete="email" required autofocus>
+      </div>
+      <div class="ed-field">
+        <label class="ed-field-label" for="password">Tạo mật khẩu</label>
+        <input class="ed-input" id="password" name="password" type="password" placeholder="Tối thiểu 6 ký tự" minlength="6" autocomplete="new-password" required aria-describedby="password-help">
+        <p class="ed-field-help" id="password-help">Tối thiểu 6 ký tự.</p>
+      </div>
+      <div class="ed-field">
+        <label class="ed-field-label" for="confirm_password">Xác nhận mật khẩu</label>
+        <input class="ed-input" id="confirm_password" name="confirm_password" type="password" placeholder="Nhập lại mật khẩu" minlength="6" autocomplete="new-password" required>
+      </div>
+    </div>
+    <button class="ed-button ed-button-block ed-auth-submit" type="submit"><span>Tạo tài khoản</span></button>
+  </form>
+
+  <div class="ed-auth-alternate">
+    <p>Đã có tài khoản?</p>
+    <a href="{{ url_for('login') }}">Đăng nhập</a>
+  </div>
+</div>
 {% endblock %}

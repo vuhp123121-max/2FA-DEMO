@@ -1,10 +1,47 @@
 {% extends 'base.html' %}
-{% block title %}X&#225;c minh &#273;&#259;ng nh&#7853;p{% endblock %}
+{% block title %}Xác minh đăng nhập{% endblock %}
 {% block content %}
-<div class="panel-head"><div><h2>Th&#234;m m&#7897;t b&#432;&#7899;c</h2><p class="panel-subtitle">M&#7853;t kh&#7849;u &#273;&#227; &#273;&#250;ng. X&#225;c minh b&#7857;ng &#7913;ng d&#7909;ng c&#7911;a b&#7841;n.</p></div><span class="step-pill">B&#432;&#7899;c 2 / 2</span></div>
-{% with messages = get_flashed_messages(with_categories=true) %}{% for category, msg in messages %}<div class="alert alert-{{ category }}">{{ msg }}</div>{% endfor %}{% endwith %}
-<div class="security-card"><div class="security-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 11h2m4 0h2m-8 4h2m4 0h2"/></svg></div><div><strong>&#272;ang x&#225;c minh</strong><span>{{ email }}</span></div></div>
-<div class="tips">M&#7903; app x&#225;c th&#7921;c &#273;&#227; li&#234;n k&#7871;t v&#7899;i t&#224;i kho&#7843;n n&#224;y v&#224; l&#7845;y m&#227; 6 s&#7889; hi&#7879;n t&#7841;i. Sau khi x&#225;c minh, tr&#236;nh duy&#7879;t n&#224;y s&#7869; &#273;&#432;&#7907;c tin c&#7853;y trong 30 ng&#224;y.</div>
-<form method="post"><div class="field"><label for="token">M&#227; x&#225;c th&#7921;c 2FA</label><input class="token" id="token" name="token" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required autofocus></div><button class="btn" type="submit">X&#225;c minh v&#224; &#273;&#259;ng nh&#7853;p <span aria-hidden="true">&#8594;</span></button></form>
-<p class="form-foot"><a href="{{ url_for('login') }}">Quay l&#7841;i &#273;&#259;ng nh&#7853;p</a></p>
+<div class="ed-auth ed-twofactor ed-credentials">
+  <header class="ed-auth-header">
+    <p class="ed-label ed-auth-kicker"><span>Xác minh TOTP</span><span>Bước 2 / 2</span></p>
+    <h1 class="ed-auth-title" id="verify-title">Xác minh 2FA<span class="ed-accent">.</span></h1>
+    <p class="ed-auth-intro" id="verify-instructions">Nhập mã từ ứng dụng để hoàn tất đăng nhập.</p>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="ed-stack-tight ed-auth-feedback">
+        {% for category, msg in messages %}
+          <div class="ed-flash ed-flash-{{ category }}" role="{{ 'alert' if category == 'error' else 'status' }}" aria-atomic="true">
+            <strong class="ed-flash-label">{% if category == 'error' %}Cần kiểm tra{% elif category == 'success' %}Thành công{% else %}Thông báo{% endif %}</strong>
+            <p>{{ msg }}</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div class="ed-stack-tight">
+    <dl class="ed-data-list ed-verification-account">
+      <div class="ed-data-row">
+        <dt class="ed-label">Đang xác minh</dt>
+        <dd>{{ email }}</dd>
+      </div>
+    </dl>
+    <p class="ed-twofactor-instructions" id="verify-code-help">Mở ứng dụng xác thực đã liên kết với tài khoản này và lấy mã 6 số hiện tại.</p>
+  </div>
+
+  <form class="ed-auth-form" method="post" aria-labelledby="verify-title" aria-describedby="verify-instructions">
+    <div class="ed-field">
+      <label class="ed-field-label" for="token">Mã xác thực 2FA</label>
+      <input class="ed-input ed-otp" id="token" name="token" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000" autocomplete="one-time-code" required autofocus aria-describedby="verify-code-help">
+    </div>
+    <button class="ed-button ed-button-block ed-auth-submit" type="submit"><span>Xác minh và đăng nhập</span></button>
+  </form>
+
+  <p class="ed-twofactor-note">Sau khi xác minh, trình duyệt này sẽ được tin cậy trong 30 ngày.</p>
+  <div class="ed-auth-alternate">
+    <a href="{{ url_for('login') }}">Quay lại đăng nhập</a>
+  </div>
+</div>
 {% endblock %}
